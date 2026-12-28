@@ -1,55 +1,189 @@
-```html
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>สินค้า | Long-Chao-Film</title>
+    <title>สินค้าทั้งหมด | Long-Chao-Film</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .product-page {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .product-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .product-heading h2 {
+            color: #172b4d;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .product-heading p {
+            color: #718096;
+        }
+
+        .product-tools {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .product-tools input,
+        .product-tools select {
+            padding: 13px 16px;
+            border: 1px solid #dce3ed;
+            border-radius: 9px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        .product-tools input {
+            width: 350px;
+            max-width: 100%;
+        }
+
+        .product-tools input:focus,
+        .product-tools select:focus {
+            border-color: #2878e5;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #e5eaf1;
+            border-radius: 15px;
+            overflow: hidden;
+            padding: 15px;
+            box-shadow: 0 8px 25px rgba(30,60,100,.05);
+            transition: .3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(30,60,100,.12);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #f3f6fa;
+        }
+
+        .product-card h3 {
+            color: #172b4d;
+            margin-top: 15px;
+            font-size: 19px;
+        }
+
+        .product-card p {
+            color: #718096;
+            margin: 8px 0;
+        }
+
+        .product-card .price {
+            color: #2878e5;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .product-card .btn,
+        .product-card button {
+            display: inline-block;
+            margin-top: 10px;
+            margin-right: 5px;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 7px;
+            background: #2878e5;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .product-card button:hover,
+        .product-card .btn:hover {
+            background: #185bb5;
+        }
+
+        @media(max-width: 900px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-tools {
+                flex-direction: column;
+            }
+
+            .product-tools input,
+            .product-tools select {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <header class="header">
-        <a class="logo" href="index.html">
-            Long-Chao-<span>Film</span>
-        </a>
+        <h1>Long-Chao-<span>Film</span></h1>
 
         <nav>
             <a href="index.html">หน้าแรก</a>
-            <a href="products.html">สินค้า</a>
+            <a href="products.html" class="active">สินค้า</a>
             <a href="about.html">เกี่ยวกับเรา</a>
             <a href="contact.html">ติดต่อเรา</a>
-            <a href="cart.html">ตะกร้าสินค้า 🛒</a>
+            <a href="cart.html">ตะกร้า 🛒</a>
         </nav>
     </header>
 
-    <main class="container">
+    <main class="product-page">
 
-        <section class="page-title">
-            <h1>กล้องถ่ายรูปทั้งหมด</h1>
-            <p>เลือกกล้องที่ใช่ สำหรับทุกช่วงเวลาของคุณ</p>
+        <section class="product-heading">
+            <h2>กล้องถ่ายภาพทั้งหมด</h2>
+            <p>เลือกกล้องที่เหมาะกับสไตล์การถ่ายภาพของคุณ</p>
         </section>
 
-        <section class="product-tools">
+        <div class="product-tools">
             <input
                 type="text"
                 id="searchInput"
-                placeholder="ค้นหาชื่อกล้อง..."
+                placeholder="ค้นหาชื่อกล้องหรือแบรนด์..."
             >
 
             <select id="categoryFilter">
-                <option value="all">สินค้าทั้งหมด</option>
+                <option value="all">ทุกแบรนด์</option>
                 <option value="Canon">Canon</option>
                 <option value="Sony">Sony</option>
                 <option value="Nikon">Nikon</option>
                 <option value="Fujifilm">Fujifilm</option>
             </select>
-        </section>
+        </div>
 
         <section class="product-section">
-            <div id="productList" class="product-grid">
-                <!-- JavaScript จะแสดงรายการสินค้าในส่วนนี้ -->
-            </div>
+            <div id="productList" class="product-grid"></div>
         </section>
 
     </main>
@@ -62,4 +196,3 @@
 
 </body>
 </html>
-```
