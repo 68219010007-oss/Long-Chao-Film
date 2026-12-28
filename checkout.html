@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ยืนยันคำสั่งซื้อ | Long-Chao-Film</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .checkout-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 25px;
+        }
+
+        .checkout-box, .summary-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .checkout-box h2, .summary-box h2 {
+            color: #172b4d;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce3ec;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .payment-option {
+            display: block;
+            padding: 13px;
+            background: #f3f6fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5eaf1;
+        }
+
+        .summary-total {
+            font-size: 23px;
+            color: #2878e5;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #2878e5;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .submit-btn:hover {
+            background: #185bb5;
+        }
+
+        @media (max-width: 700px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <h1>Long-Chao-<span>Film</span></h1>
+    <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html">สินค้า</a>
+        <a href="cart.html">ตะกร้าสินค้า</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+        <a href="contact.html">ติดต่อเรา</a>
+    </nav>
+</header>
+
+<main class="checkout-container">
+
+    <section class="checkout-box">
+        <h2>ข้อมูลผู้สั่งซื้อ</h2>
+
+        <form id="checkoutForm">
+
+            <div class="form-group">
+                <label for="customerName">ชื่อ-นามสกุล</label>
+                <input type="text" id="customerName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">เบอร์โทรศัพท์</label>
+                <input type="tel" id="phone" required pattern="[0-9]{9,10}">
+            </div>
+
+            <div class="form-group">
+                <label for="address">ที่อยู่จัดส่ง</label>
+                <textarea id="address" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>วิธีชำระเงิน</label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="เก็บเงินปลายทาง" required>
+                    เก็บเงินปลายทาง
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="โอนเงินผ่านธนาคาร">
+                    โอนเงินผ่านธนาคาร
+                </label>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                ยืนยันคำสั่งซื้อ
+            </button>
+
+        </form>
+    </section>
+
+    <section class="summary-box">
+        <h2>สรุปรายการสินค้า</h2>
+        <div id="orderItems"></div>
+        <p class="summary-total" id="orderTotal">0 บาท</p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Long-Chao-Film Camera Shop</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+let currentCart = getCart();
+
+function showOrderSummary() {
+    const area = document.getElementById("orderItems");
+    const totalArea = document.getElementById("orderTotal");
+
+    if (currentCart.length === 0) {
+        area.innerHTML = "<p>ไม่มีสินค้าในตะกร้า</p>";
+        totalArea.textContent = "0 บาท";
+        document.querySelector(".submit-btn").disabled = true;
+        return;
+    }
+
+    let total = 0;
+
+    area.innerHTML = currentCart.map(item => {
+        total += item.price * item.quantity;
+
+        return `
+            <div class="summary-item">
+                <span>${item.name} × ${item.quantity}</span>
+                <span>${money(item.price * item.quantity)}</span>
+            </div>
+        `;
+    }).join("");
+
+    totalArea.textContent = money(total);
+}
+
+document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (currentCart.length === 0) {
+        alert("ไม่มีสินค้าในตะกร้า");
+        return;
+    }
+
+    const payment = document.querySelector('input[name="payment"]:checked');
+
+    if (!payment) {
+        alert("กรุณาเลือกวิธีชำระเงิน");
+        return;
+    }
+
+    const order = {
+        orderId: "CAM" + Date.now(),
+        customerName: document.getElementById("customerName").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        address: document.getElementById("address").value.trim(),
+        payment: payment.value,
+        products: currentCart,
+        total: currentCart.reduce((sum, item) => sum + item.price * item.quantity, 0),
+        date: new Date().toLocaleString("th-TH"),
+        status: "รอตรวจสอบคำสั่งซื้อ"
+    };
+
+    const orders = JSON.parse(localStorage.getItem("cameraOrders")) || [];
+    orders.push(order);
+
+    localStorage.setItem("cameraOrders", JSON.stringify(orders));
+    localStorage.removeItem("cameraCart");
+
+    alert("สั่งซื้อสำเร็จ! เลขคำสั่งซื้อ: " + order.orderId);
+
+    window.location.href = "order-success.html?id=" + order.orderId;
+});
+
+document.addEventListener("DOMContentLoaded", showOrderSummary);
+</script>
+
+</body>
+</html>

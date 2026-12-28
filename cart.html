@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตะกร้าสินค้า | Long-Chao-Film</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .cart-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .cart-container h2 {
+            color: #172b4d;
+            margin-bottom: 25px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 20px;
+            align-items: center;
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .cart-item img {
+            width: 120px;
+            height: 100px;
+            object-fit: contain;
+            background: #f3f6fa;
+            border-radius: 8px;
+        }
+
+        .cart-item h3 {
+            color: #172b4d;
+            margin-bottom: 8px;
+        }
+
+        .cart-price {
+            color: #2878e5;
+            font-weight: bold;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quantity-control button,
+        .remove-btn {
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .quantity-control button {
+            background: #e5eaf1;
+        }
+
+        .remove-btn {
+            background: #e74c3c;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .cart-summary {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            text-align: right;
+        }
+
+        .cart-total {
+            font-size: 26px;
+            color: #2878e5;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .cart-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .cart-item img {
+                margin: auto;
+            }
+
+            .quantity-control {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <h1>Long-Chao-<span>Film</span></h1>
+    <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html">สินค้า</a>
+        <a href="cart.html">ตะกร้าสินค้า</a>
+        <a href="about.html">เกี่ยวกับเรา</a>
+        <a href="contact.html">ติดต่อเรา</a>
+    </nav>
+</header>
+
+<main class="cart-container">
+    <h2>ตะกร้าสินค้าของฉัน</h2>
+
+    <div id="cartList"></div>
+
+    <div class="cart-summary">
+        <h3>ยอดรวมทั้งหมด</h3>
+        <p class="cart-total" id="cartTotal">0 บาท</p>
+        <a href="products.html" class="btn">เลือกซื้อสินค้าต่อ</a>
+        <a href="checkout.html" class="btn" id="checkoutBtn">ดำเนินการสั่งซื้อ</a>
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 Long-Chao-Film Camera Shop</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+function renderCart() {
+    const cart = getCart();
+    const area = document.getElementById("cartList");
+    const totalArea = document.getElementById("cartTotal");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+
+    if (cart.length === 0) {
+        area.innerHTML = `
+            <div class="empty-cart">
+                <h3>ยังไม่มีสินค้าในตะกร้า</h3>
+                <p>เลือกกล้องที่คุณสนใจได้เลย</p>
+                <br>
+                <a href="products.html" class="btn">ไปเลือกซื้อสินค้า</a>
+            </div>
+        `;
+        totalArea.textContent = "0 บาท";
+        checkoutBtn.style.pointerEvents = "none";
+        checkoutBtn.style.opacity = "0.5";
+        return;
+    }
+
+    checkoutBtn.style.pointerEvents = "auto";
+    checkoutBtn.style.opacity = "1";
+
+    let total = 0;
+
+    area.innerHTML = cart.map(item => {
+        total += item.price * item.quantity;
+
+        return `
+            <div class="cart-item">
+                <img src="${item.image}"
+                     alt="${item.name}"
+                     onerror="this.onerror=null;this.src='https://placehold.co/600x400/f3f6fa/172b4d?text=Camera';"&gt;
+
+                <div>
+                    <h3>${item.name}</h3>
+                    <p>${item.brand}</p>
+                    <p class="cart-price">${money(item.price)}</p>
+
+                    <div class="quantity-control">
+                        <button onclick="changeQuantity(${item.id}, -1)">−</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="changeQuantity(${item.id}, 1)">+</button>
+                    </div>
+                </div>
+
+                <div>
+                    <p>รวม ${money(item.price * item.quantity)}</p>
+                    <button class="remove-btn"
+                            onclick="removeCart(${item.id})">
+                        ลบสินค้า
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    totalArea.textContent = money(total);
+}
+
+function changeQuantity(id, amount) {
+    const cart = getCart();
+    const item = cart.find(p => p.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        saveCart(cart.filter(p => p.id !== id));
+    } else {
+        saveCart(cart);
+    }
+
+    renderCart();
+}
+
+function removeCart(id) {
+    const cart = getCart().filter(p => p.id !== id);
+    saveCart(cart);
+    renderCart();
+}
+
+document.addEventListener("DOMContentLoaded", renderCart);
+</script>
+
+</body>
+</html>
