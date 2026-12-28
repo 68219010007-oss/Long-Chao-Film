@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>รายละเอียดสินค้า | Long-Chao-Film</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.detail-container {
+max-width: 1100px;
+margin: 55px auto;
+padding: 0 25px;
+}
+
+.detail-card {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 45px;
+background: white;
+padding: 35px;
+border-radius: 18px;
+box-shadow: 0 8px 30px rgba(30,60,100,.08);
+}
+
+.detail-image {
+width: 100%;
+height: 420px;
+object-fit: cover;
+border-radius: 14px;
+background: #f3f6fa;
+}
+
+.detail-info {
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+.detail-info h2 {
+color: #172b4d;
+font-size: 32px;
+margin-bottom: 12px;
+}
+
+.detail-brand {
+color: #718096;
+font-size: 16px;
+}
+
+.detail-price {
+color: #2878e5;
+font-size: 28px;
+font-weight: bold;
+margin: 20px 0;
+}
+
+.detail-description {
+color: #536174;
+margin-bottom: 20px;
+}
+
+.detail-actions {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+}
+
+.back-btn {
+background: #eaf1fa;
+color: #185bb5;
+}
+
+.back-btn:hover {
+background: #dce9fa;
+}
+
+@media(max-width: 700px) {
+.detail-card {
+grid-template-columns: 1fr;
+padding: 20px;
+gap: 20px;
+}
+
+.detail-image {
+height: 280px;
+}
+
+.detail-info h2 {
+font-size: 25px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+<h1>Long-Chao-<span>Film</span></h1>
+
+<nav>
+<a href="index.html">หน้าแรก</a>
+<a href="products.html" class="active">สินค้า</a>
+<a href="about.html">เกี่ยวกับเรา</a>
+<a href="contact.html">ติดต่อเรา</a>
+<a href="cart.html">ตะกร้า 🛒</a>
+</nav>
+</header>
+
+<main class="detail-container">
+
+<div id="productDetail">
+กำลังโหลดข้อมูลสินค้า...
+</div>
+
+</main>
+
+<footer>
+<p>© 2026 Long-Chao-Film | ร้านจำหน่ายกล้องถ่ายรูป</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+const params = new URLSearchParams(window.location.search);
+const id = Number(params.get("id"));
+
+const product = products.find(item => item.id === id);
+const area = document.getElementById("productDetail");
+
+if (!product) {
+area.innerHTML = `
+<div style="text-align:center; padding:60px;">
+<h2>ไม่พบสินค้าที่ต้องการ</h2>
+<a href="products.html" class="btn">
+กลับไปหน้าสินค้า
+</a>
+</div>
+`;
+return;
+}
+
+area.innerHTML = `
+<div class="detail-card">
+
+<img
+class="detail-image"
+src="${product.image}"
+alt="${product.name}"
+onerror="this.onerror=null;this.src='https://placehold.co/600x400/f3f6fa/172b4d?text=Camera';&quot;
+>
+
+<div class="detail-info">
+
+<p class="detail-brand">
+${product.brand}
+</p>
+
+<h2>${product.name}</h2>
+
+<p class="detail-price">
+${money(product.price)}
+</p>
+
+<p class="detail-description">
+${product.description}
+</p>
+
+<div class="detail-actions">
+
+<button
+class="btn"
+onclick="addCart(${product.id})">
+เพิ่มลงตะกร้า
+</button>
+
+<a href="products.html" class="btn back-btn">
+กลับไปหน้าสินค้า
+</a>
+
+</div>
+
+</div>
+
+</div>
+`;
+});
+</script>
+
+</body>
+</html>
