@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Long-Chao-Film</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .admin-container h2 {
+            color: #172b4d;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .dashboard-card p {
+            color: #718096;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card h3 {
+            color: #2878e5;
+            font-size: 27px;
+        }
+
+        .admin-table-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .admin-table-box h3 {
+            color: #172b4d;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5eaf1;
+        }
+
+        th {
+            background: #f3f6fa;
+            color: #172b4d;
+        }
+
+        .status-select {
+            padding: 8px;
+            border: 1px solid #dce3ec;
+            border-radius: 6px;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .empty-data {
+            text-align: center;
+            padding: 30px;
+            color: #718096;
+        }
+
+        .admin-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <h1>Long-Chao-<span>Film</span></h1>
+
+    <nav>
+        <a href="index.html">หน้าเว็บไซต์</a>
+        <a href="products.html">สินค้า</a>
+        <a href="admin.html">จัดการร้าน</a>
+    </nav>
+</header>
+
+<main class="admin-container">
+
+    <h2>Admin Dashboard</h2>
+
+    <section class="dashboard-cards">
+
+        <div class="dashboard-card">
+            <p>คำสั่งซื้อทั้งหมด</p>
+            <h3 id="totalOrders">0</h3>
+        </div>
+
+        <div class="dashboard-card">
+            <p>ยอดขายรวม</p>
+            <h3 id="totalSales">0 บาท</h3>
+        </div>
+
+        <div class="dashboard-card">
+            <p>รอตรวจสอบ</p>
+            <h3 id="pendingOrders">0</h3>
+        </div>
+
+    </section>
+
+    <section class="admin-table-box">
+
+        <div class="admin-actions">
+            <h3>รายการคำสั่งซื้อ</h3>
+
+            <button class="delete-btn" onclick="clearOrders()">
+                ลบประวัติทั้งหมด
+            </button>
+        </div>
+
+        <div id="ordersTable"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Long-Chao-Film Camera Shop</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+function loadAdmin() {
+
+    const orders = JSON.parse(localStorage.getItem("cameraOrders")) || [];
+
+    document.getElementById("totalOrders").textContent = orders.length;
+
+    const totalSales = orders.reduce((sum, order) => sum + Number(order.total), 0);
+
+    document.getElementById("totalSales").textContent = money(totalSales);
+
+    const pending = orders.filter(order =>
+        order.status === "รอตรวจสอบคำสั่งซื้อ"
+    ).length;
+
+    document.getElementById("pendingOrders").textContent = pending;
+
+    const area = document.getElementById("ordersTable");
+
+    if (orders.length === 0) {
+        area.innerHTML = `
+            <div class="empty-data">
+                ยังไม่มีคำสั่งซื้อ
+            </div>
+        `;
+        return;
+    }
+
+    area.innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>เลขคำสั่งซื้อ</th>
+                    <th>ลูกค้า</th>
+                    <th>ยอดรวม</th>
+                    <th>วันที่</th>
+                    <th>สถานะ</th>
+                    <th>จัดการ</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                ${[...orders].reverse().map(order => `
+                    <tr>
+                        <td>${order.orderId}</td>
+                        <td>${order.customerName}</td>
+                        <td>${money(order.total)}</td>
+                        <td>${order.date}</td>
+                        <td>
+                            <select class="status-select"
+                                onchange="changeStatus('${order.orderId}', this.value)">
+                                <option value="รอตรวจสอบคำสั่งซื้อ"
+                                    ${order.status === "รอตรวจสอบคำสั่งซื้อ" ? "selected" : ""}>
+                                    รอตรวจสอบ
+                                </option>
+
+                                <option value="กำลังเตรียมสินค้า"
+                                    ${order.status === "กำลังเตรียมสินค้า" ? "selected" : ""}>
+                                    กำลังเตรียมสินค้า
+                                </option>
+
+                                <option value="จัดส่งแล้ว"
+                                    ${order.status === "จัดส่งแล้ว" ? "selected" : ""}>
+                                    จัดส่งแล้ว
+                                </option>
+
+                                <option value="สำเร็จ"
+                                    ${order.status === "สำเร็จ" ? "selected" : ""}>
+                                    สำเร็จ
+                                </option>
+
+                                <option value="ยกเลิก"
+                                    ${order.status === "ยกเลิก" ? "selected" : ""}>
+                                    ยกเลิก
+                                </option>
+                            </select>
+                        </td>
+                        <td>
+                            <button class="delete-btn"
+                                onclick="deleteOrder('${order.orderId}')">
+                                ลบ
+                            </button>
+                        </td>
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>
+    `;
+}
+
+function changeStatus(id, status) {
+
+    const orders = JSON.parse(localStorage.getItem("cameraOrders")) || [];
+
+    const order = orders.find(item => item.orderId === id);
+
+    if (!order) return;
+
+    order.status = status;
+
+    localStorage.setItem("cameraOrders", JSON.stringify(orders));
+
+    loadAdmin();
+}
+
+function deleteOrder(id) {
+
+    if (!confirm("ต้องการลบคำสั่งซื้อนี้หรือไม่?")) return;
+
+    const orders = JSON.parse(localStorage.getItem("cameraOrders")) || [];
+
+    const updatedOrders = orders.filter(item => item.orderId !== id);
+
+    localStorage.setItem("cameraOrders", JSON.stringify(updatedOrders));
+
+    loadAdmin();
+}
+
+function clearOrders() {
+
+    if (!confirm("ต้องการลบประวัติคำสั่งซื้อทั้งหมดหรือไม่?")) return;
+
+    localStorage.removeItem("cameraOrders");
+
+    loadAdmin();
+}
+
+document.addEventListener("DOMContentLoaded", loadAdmin);
+</script>
+
+</body>
+</html>

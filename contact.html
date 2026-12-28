@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+
+<html lang="th"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">     <title>ติดต่อเรา | Long-Chao-Film</title>     <link rel="stylesheet" href="style.css"> </head> <body>
+
+<header class="header">     <h1>Long-Chao-<span>Film</span></h1>     <nav>         <a href="index.html">หน้าแรก</a>         <a href="products.html">สินค้า</a>         <a href="cart.html">ตะกร้า</a>         <a href="about.html">เกี่ยวกับเรา</a>         <a href="contact.html">ติดต่อเรา</a>     </nav> </header>
+
+<section class="section">     <h2>ติดต่อเรา</h2>     <p>หากมีข้อสงสัยหรือคำแนะนำ สามารถติดต่อเราได้</p>
+
+<h3>ช่องทางการติดต่อ</h3>
+<p>ร้านค้า: Long-Chao-Film</p>
+<p>Facebook: Long-Chao-Film</p>
+<p>Email: longchaofilm@example.com</p>
+
+<h3>ส่งข้อความถึงเรา</h3>
+
+<form onsubmit="sendMessage(event)">
+    <p>ชื่อของคุณ</p>
+    <input type="text" id="name" required>
+
+    <p>ข้อความ</p>
+    <textarea id="message" required></textarea>
+
+    <br><br>
+    <button type="submit" class="btn">ส่งข้อความ</button>
+</form>
+
+<p id="result"></p>
+
+</section>
+
+<footer>     <p>© 2026 Long-Chao-Film | Camera Shop</p> </footer>
+
+<script> function sendMessage(event) {     event.preventDefault();      const name = document.getElementById("name").value;     const message = document.getElementById("message").value;      alert("ขอบคุณ " + name + " สำหรับข้อความ");      document.getElementById("result").textContent =         "ส่งข้อความเรียบร้อยแล้ว (ระบบจำลอง)";      event.target.reset(); } </script>
+
+</body>
+</html>
