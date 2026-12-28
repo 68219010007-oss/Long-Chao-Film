@@ -1,243 +1,346 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ยืนยันคำสั่งซื้อ | Long-Chao-Film</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ยืนยันคำสั่งซื้อ | Long-Chao-Film</title>
+<link rel="stylesheet" href="style.css">
 
-    <style>
-        .checkout-container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 20px;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 25px;
-        }
+<style>
+* {
+box-sizing: border-box;
+}
 
-        .checkout-box, .summary-box {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
+body {
+background: #f3f6fa;
+margin: 0;
+font-family: Arial, Tahoma, sans-serif;
+}
 
-        .checkout-box h2, .summary-box h2 {
-            color: #172b4d;
-            margin-bottom: 20px;
-        }
+.checkout-container {
+max-width: 1000px;
+margin: 40px auto;
+padding: 20px;
+display: grid;
+grid-template-columns: 1.2fr 0.8fr;
+gap: 25px;
+}
 
-        .form-group {
-            margin-bottom: 18px;
-        }
+.checkout-box,
+.summary-box {
+background: white;
+padding: 25px;
+border-radius: 12px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
 
-        .form-group label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: bold;
-        }
+h2 {
+color: #172b4d;
+margin-bottom: 20px;
+}
 
-        .form-group input, .form-group textarea, .form-group select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #dce3ec;
-            border-radius: 7px;
-            font-size: 15px;
-        }
+.form-group {
+margin-bottom: 18px;
+}
 
-        .form-group textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
+.form-group label {
+display: block;
+margin-bottom: 7px;
+font-weight: bold;
+}
 
-        .payment-option {
-            display: block;
-            padding: 13px;
-            background: #f3f6fa;
-            border-radius: 8px;
-            margin-bottom: 10px;
-        }
+.form-group input,
+.form-group textarea {
+width: 100%;
+padding: 12px;
+border: 1px solid #dce3ec;
+border-radius: 7px;
+font-size: 15px;
+}
 
-        .summary-item {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 12px 0;
-            border-bottom: 1px solid #e5eaf1;
-        }
+.form-group textarea {
+resize: vertical;
+min-height: 100px;
+}
 
-        .summary-total {
-            font-size: 23px;
-            color: #2878e5;
-            font-weight: bold;
-            text-align: right;
-            margin-top: 20px;
-        }
+.payment-option {
+display: block;
+padding: 13px;
+background: #f3f6fa;
+border-radius: 8px;
+margin-bottom: 10px;
+}
 
-        .submit-btn {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 8px;
-            background: #2878e5;
-            color: white;
-            font-size: 17px;
-            cursor: pointer;
-            margin-top: 15px;
-        }
+.payment-option input {
+width: auto;
+}
 
-        .submit-btn:hover {
-            background: #185bb5;
-        }
+.summary-item {
+display: flex;
+justify-content: space-between;
+gap: 10px;
+padding: 12px 0;
+border-bottom: 1px solid #e5eaf1;
+}
 
-        @media (max-width: 700px) {
-            .checkout-container {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+.summary-total {
+font-size: 23px;
+color: #2878e5;
+font-weight: bold;
+text-align: right;
+margin-top: 20px;
+}
+
+.submit-btn {
+width: 100%;
+padding: 14px;
+border: none;
+border-radius: 8px;
+background: #2878e5;
+color: white;
+font-size: 17px;
+cursor: pointer;
+margin-top: 15px;
+}
+
+.submit-btn:hover {
+background: #185bb5;
+}
+
+.submit-btn:disabled {
+background: #999;
+cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+.checkout-container {
+grid-template-columns: 1fr;
+}
+}
+</style>
 </head>
 
 <body>
 
 <header class="header">
-    <h1>Long-Chao-<span>Film</span></h1>
-    <nav>
-        <a href="index.html">หน้าแรก</a>
-        <a href="products.html">สินค้า</a>
-        <a href="cart.html">ตะกร้าสินค้า</a>
-        <a href="about.html">เกี่ยวกับเรา</a>
-        <a href="contact.html">ติดต่อเรา</a>
-    </nav>
+<h1>Long-Chao-<span>Film</span></h1>
+
+<nav>
+<a href="index.html">หน้าแรก</a>
+<a href="products.html">สินค้า</a>
+<a href="cart.html">ตะกร้าสินค้า</a>
+<a href="about.html">เกี่ยวกับเรา</a>
+<a href="contact.html">ติดต่อเรา</a>
+</nav>
 </header>
 
 <main class="checkout-container">
 
-    <section class="checkout-box">
-        <h2>ข้อมูลผู้สั่งซื้อ</h2>
+<section class="checkout-box">
+<h2>ข้อมูลผู้สั่งซื้อ</h2>
 
-        <form id="checkoutForm">
+<form id="checkoutForm">
 
-            <div class="form-group">
-                <label for="customerName">ชื่อ-นามสกุล</label>
-                <input type="text" id="customerName" required>
-            </div>
+<div class="form-group">
+<label for="customerName">ชื่อ-นามสกุล</label>
+<input type="text" id="customerName" required>
+</div>
 
-            <div class="form-group">
-                <label for="phone">เบอร์โทรศัพท์</label>
-                <input type="tel" id="phone" required pattern="[0-9]{9,10}">
-            </div>
+<div class="form-group">
+<label for="phone">เบอร์โทรศัพท์</label>
+<input
+type="tel"
+id="phone"
+required
+pattern="[0-9]{9,10}"
+maxlength="10"
+placeholder="กรอกเบอร์โทรศัพท์"
+>
+</div>
 
-            <div class="form-group">
-                <label for="address">ที่อยู่จัดส่ง</label>
-                <textarea id="address" required></textarea>
-            </div>
+<div class="form-group">
+<label for="address">ที่อยู่จัดส่ง</label>
+<textarea id="address" required></textarea>
+</div>
 
-            <div class="form-group">
-                <label>วิธีชำระเงิน</label>
+<div class="form-group">
+<label>วิธีชำระเงิน</label>
 
-                <label class="payment-option">
-                    <input type="radio" name="payment" value="เก็บเงินปลายทาง" required>
-                    เก็บเงินปลายทาง
-                </label>
+<label class="payment-option">
+<input
+type="radio"
+name="payment"
+value="เก็บเงินปลายทาง"
+required
+>
+เก็บเงินปลายทาง
+</label>
 
-                <label class="payment-option">
-                    <input type="radio" name="payment" value="โอนเงินผ่านธนาคาร">
-                    โอนเงินผ่านธนาคาร
-                </label>
-            </div>
+<label class="payment-option">
+<input
+type="radio"
+name="payment"
+value="โอนเงินผ่านธนาคาร"
+>
+โอนเงินผ่านธนาคาร
+</label>
+</div>
 
-            <button type="submit" class="submit-btn">
-                ยืนยันคำสั่งซื้อ
-            </button>
+<button type="submit" class="submit-btn">
+ยืนยันคำสั่งซื้อ
+</button>
 
-        </form>
-    </section>
+</form>
+</section>
 
-    <section class="summary-box">
-        <h2>สรุปรายการสินค้า</h2>
-        <div id="orderItems"></div>
-        <p class="summary-total" id="orderTotal">0 บาท</p>
-    </section>
+<section class="summary-box">
+<h2>สรุปรายการสินค้า</h2>
+
+<div id="orderItems"></div>
+
+<p class="summary-total" id="orderTotal">
+0 บาท
+</p>
+</section>
 
 </main>
 
 <footer>
-    <p>© 2026 Long-Chao-Film Camera Shop</p>
+<p>© 2026 Long-Chao-Film Camera Shop</p>
 </footer>
 
 <script src="script.js"></script>
 
 <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+const form = document.getElementById("checkoutForm");
+const orderItems = document.getElementById("orderItems");
+const orderTotal = document.getElementById("orderTotal");
+const submitButton = document.querySelector(".submit-btn");
+
+// อ่านสินค้าในตะกร้า
 let currentCart = getCart();
 
+// แสดงรายการสินค้า
 function showOrderSummary() {
-    const area = document.getElementById("orderItems");
-    const totalArea = document.getElementById("orderTotal");
 
-    if (currentCart.length === 0) {
-        area.innerHTML = "<p>ไม่มีสินค้าในตะกร้า</p>";
-        totalArea.textContent = "0 บาท";
-        document.querySelector(".submit-btn").disabled = true;
-        return;
-    }
-
-    let total = 0;
-
-    area.innerHTML = currentCart.map(item => {
-        total += item.price * item.quantity;
-
-        return `
-            <div class="summary-item">
-                <span>${item.name} × ${item.quantity}</span>
-                <span>${money(item.price * item.quantity)}</span>
-            </div>
-        `;
-    }).join("");
-
-    totalArea.textContent = money(total);
+if (!currentCart || currentCart.length === 0) {
+orderItems.innerHTML = "<p>ไม่มีสินค้าในตะกร้า</p>";
+orderTotal.textContent = "0 บาท";
+submitButton.disabled = true;
+return;
 }
 
-document.getElementById("checkoutForm").addEventListener("submit", function(event) {
-    event.preventDefault();
+let total = 0;
 
-    if (currentCart.length === 0) {
-        alert("ไม่มีสินค้าในตะกร้า");
-        return;
-    }
+orderItems.innerHTML = currentCart.map(function (item) {
 
-    const payment = document.querySelector('input[name="payment"]:checked');
+const quantity = Number(item.quantity) || 1;
+const price = Number(item.price) || 0;
+const subtotal = price * quantity;
 
-    if (!payment) {
-        alert("กรุณาเลือกวิธีชำระเงิน");
-        return;
-    }
+total += subtotal;
 
-    const order = {
-        orderId: "CAM" + Date.now(),
-        customerName: document.getElementById("customerName").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
-        address: document.getElementById("address").value.trim(),
-        payment: payment.value,
-        products: currentCart,
-        total: currentCart.reduce((sum, item) => sum + item.price * item.quantity, 0),
-        date: new Date().toLocaleString("th-TH"),
-        status: "รอตรวจสอบคำสั่งซื้อ"
-    };
+return `
+<div class="summary-item">
+<span>${item.name} × ${quantity}</span>
+<span>${money(subtotal)}</span>
+</div>
+`;
 
-    const orders = JSON.parse(localStorage.getItem("cameraOrders")) || [];
-    orders.push(order);
+}).join("");
 
-    localStorage.setItem("cameraOrders", JSON.stringify(orders));
-    localStorage.removeItem("cameraCart");
+orderTotal.textContent = money(total);
+}
 
-    alert("สั่งซื้อสำเร็จ! เลขคำสั่งซื้อ: " + order.orderId);
+// ยืนยันคำสั่งซื้อ
+form.addEventListener("submit", function (event) {
 
-    window.location.href = "order-success.html?id=" + order.orderId;
+event.preventDefault();
+
+if (!currentCart || currentCart.length === 0) {
+alert("ไม่มีสินค้าในตะกร้า");
+return;
+}
+
+const payment = document.querySelector(
+'input[name="payment"]:checked'
+);
+
+if (!payment) {
+alert("กรุณาเลือกวิธีชำระเงิน");
+return;
+}
+
+const customerName =
+document.getElementById("customerName").value.trim();
+
+const phone =
+document.getElementById("phone").value.trim();
+
+const address =
+document.getElementById("address").value.trim();
+
+if (!customerName || !phone || !address) {
+alert("กรุณากรอกข้อมูลให้ครบถ้วน");
+return;
+}
+
+const total = currentCart.reduce(function (sum, item) {
+return sum +
+(Number(item.price) || 0) *
+(Number(item.quantity) || 1);
+}, 0);
+
+// สร้างข้อมูลคำสั่งซื้อ
+const order = {
+orderId: "CAM" + Date.now(),
+customerName: customerName,
+phone: phone,
+address: address,
+payment: payment.value,
+products: currentCart,
+total: total,
+date: new Date().toLocaleString("th-TH"),
+status: "รอตรวจสอบคำสั่งซื้อ"
+};
+
+try {
+
+// บันทึกคำสั่งซื้อ
+const orders = JSON.parse(
+localStorage.getItem("cameraOrders") || "[]"
+);
+
+orders.push(order);
+
+localStorage.setItem(
+"cameraOrders",
+JSON.stringify(orders)
+);
+
+// ล้างตะกร้าสินค้า
+localStorage.removeItem("cameraCart");
+
+// ไปหน้าสั่งซื้อสำเร็จ
+window.location.href =
+"order-success.html?id=" +
+encodeURIComponent(order.orderId);
+
+} catch (error) {
+
+alert("ไม่สามารถบันทึกคำสั่งซื้อได้ กรุณาลองใหม่");
+
+console.error(error);
+}
+
 });
 
-document.addEventListener("DOMContentLoaded", showOrderSummary);
+// แสดงสินค้าเมื่อเปิดหน้า
+showOrderSummary();
+
+});
 </script>
 
 </body>
